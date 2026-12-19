@@ -54,7 +54,18 @@ def get_transactions_sample() -> pd.DataFrame:
 
 @lru_cache(maxsize=1)
 def get_model():
-    return joblib.load(settings.data_dir / "gbt_model.pkl")
+    from sklearn.ensemble import GradientBoostingClassifier
+    import json
+
+    df = pd.read_csv(settings.data_dir / "transactions_sample.csv")
+    with open(settings.data_dir / "model_features.json") as f:
+        features = json.load(f)
+
+    X = df[features].fillna(0)
+    y = df["is_fraud"]
+    clf = GradientBoostingClassifier(n_estimators=100, max_depth=4, random_state=42)
+    clf.fit(X, y)
+    return clf
 
 
 
