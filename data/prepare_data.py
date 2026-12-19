@@ -178,7 +178,10 @@ json.dump(MODEL_FEATURES, open(OUT_DIR / "model_features.json", "w"))
 print("model artifacts saved")
 
 # ── 7. Transaction sample for UI demo ────────────────────────────────────────
-sample = df.sample(500, random_state=42)[
+# Stratified sample: ~50 fraud + ~450 non-fraud for balanced training
+fraud_rows    = df[df["is_fraud"] == 1].sample(min(50, (df["is_fraud"]==1).sum()), random_state=42)
+non_fraud_rows = df[df["is_fraud"] == 0].sample(450, random_state=42)
+sample = pd.concat([fraud_rows, non_fraud_rows]).sample(frac=1, random_state=42)[
     ["trans_num", "amt", "hour", "category", "geo_distance", "city_pop",
      "gender", "is_fraud", "is_weekend", "trans_date_trans_time"]
 ].copy()
