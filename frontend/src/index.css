@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg-base:    #080c14;
+  --bg-surface: #0d1420;
+  --bg-card:    #111827;
+  --bg-hover:   #1a2436;
+  --border:     #1e2d45;
+  --border-dim: #162032;
+  --text-primary:   #f0f4ff;
+  --text-secondary: #8899b4;
+  --text-dim:       #4a607c;
+  --accent:     #4f8ef7;
+  --accent-dim: #1e3a6e;
+  --red:        #ef4444;
+  --red-dim:    #3b1212;
+  --green:      #22c55e;
+  --green-dim:  #0d2e1a;
+  --amber:      #f59e0b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
