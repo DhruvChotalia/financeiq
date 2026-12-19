@@ -57,12 +57,6 @@ def get_model():
     return joblib.load(settings.data_dir / "gbt_model.pkl")
 
 
-@lru_cache(maxsize=1)
-def get_shap_explainer():
-    import shap
-    model = get_model()
-    return shap.TreeExplainer(model)
-
 
 @lru_cache(maxsize=1)
 def get_model_features() -> list[str]:

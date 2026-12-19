@@ -9,7 +9,7 @@ import pandas as pd
 import anthropic
 from app.config import settings
 from app.data.loader import (
-    get_model, get_shap_explainer,
+    get_model,
     get_model_features, get_category_map,
 )
 
@@ -25,11 +25,10 @@ FEATURE_DISPLAY_NAMES = {
 
 
 def compute_shap_for_transaction(txn: dict) -> tuple[float, dict]:
-    """Returns (fraud_prob, shap_contributions_dict)."""
-    cat_map = get_category_map()
+    """Returns (fraud_prob, feature_contributions_dict) using perturbation-based importance."""
+    cat_map  = get_category_map()
     features = get_model_features()
     model    = get_model()
-    explainer = get_shap_explainer()
 
     row = {
         "amt":          txn["amt"],
@@ -42,13 +41,21 @@ def compute_shap_for_transaction(txn: dict) -> tuple[float, dict]:
     }
 
     X = pd.DataFrame([row])[features]
-    fraud_prob  = float(model.predict_proba(X)[0][1])
-    shap_vals   = explainer.shap_values(X)[0]
+    fraud_prob = float(model.predict_proba(X)[0][1])
 
-    contributions = {
-        FEATURE_DISPLAY_NAMES.get(f, f): round(float(v), 4)
-        for f, v in zip(features, shap_vals)
-    }
+    # Baseline: median values for each feature
+    medians = {"amt": 50.0, "hour": 13, "city_pop": 150000,
+               "geo_distance": 20.0, "is_weekend": 0, "gender_enc": 1, "category_enc": 5}
+    baseline_row = {f: medians.get(f, 0) for f in features}
+    baseline_prob = float(model.predict_proba(pd.DataFrame([baseline_row])[features])[0][1])
+
+    contributions = {}
+    for feat in features:
+        perturbed = baseline_row.copy()
+        perturbed[feat] = row[feat]
+        p = float(model.predict_proba(pd.DataFrame([perturbed])[features])[0][1])
+        contributions[FEATURE_DISPLAY_NAMES.get(feat, feat)] = round(p - baseline_prob, 4)
+
     return fraud_prob, contributions
 
 
