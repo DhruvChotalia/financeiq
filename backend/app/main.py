@@ -133,7 +133,8 @@ def transaction_explain(txn: TransactionRequest, request: Request):
             timestamp=datetime.utcnow().isoformat(),
         )
     except Exception as e:
-        logger.error(f"Explanation failed: {e}")
+        import traceback
+        logger.error(f"Explanation failed: {traceback.format_exc()}")
         raise HTTPException(status_code=500, detail=str(e))
 
 
