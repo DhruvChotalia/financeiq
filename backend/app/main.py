@@ -54,7 +54,11 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "https://*.railway.app"],
+    allow_origins=[
+        "http://localhost:5173",
+        "https://*.railway.app",
+        "https://*.netlify.app",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
