@@ -58,8 +58,13 @@ def get_model():
     import json
 
     df = pd.read_csv(settings.data_dir / "transactions_sample.csv")
+    with open(settings.data_dir / "category_map.json") as f:
+        cat_map = json.load(f)
     with open(settings.data_dir / "model_features.json") as f:
         features = json.load(f)
+
+    df["gender_enc"]   = (df["gender"] == "M").astype(int)
+    df["category_enc"] = df["category"].map(cat_map).fillna(0).astype(int)
 
     X = df[features].fillna(0)
     y = df["is_fraud"]
