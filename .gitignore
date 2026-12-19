@@ -10,9 +10,10 @@ venv/
 .env
 !.env.example
 
-# Data — raw CSVs and model artifacts (too large for git)
+# Raw CSVs only (1.8M rows, too large for git)
 data/raw/
-data/processed/
+
+# Processed data (CSVs + model artifacts) ARE committed — all under 1MB total
 
 # Node
 node_modules/

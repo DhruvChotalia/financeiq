@@ -1,0 +1,2 @@
+total_transactions,total_fraud_count,overall_fraud_rate_pct,total_fraud_losses_usd,avg_fraud_txn_usd,avg_legit_txn_usd
+1852394,9651,0.521,5121413.29,530.66,67.65
