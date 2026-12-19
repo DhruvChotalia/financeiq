@@ -82,10 +82,10 @@ TRANSACTION DETAILS:
 - Decision: {decision}
 
 FACTORS THAT INCREASED FRAUD SCORE:
-{json.dumps([{{"feature": f, "shap_contribution": v}} for f, v in fraud_factors], indent=2)}
+{json.dumps([{"feature": f, "shap_contribution": v} for f, v in fraud_factors], indent=2)}
 
 FACTORS THAT DECREASED FRAUD SCORE (toward legitimate):
-{json.dumps([{{"feature": f, "shap_contribution": v}} for f, v in legit_factors], indent=2)}
+{json.dumps([{"feature": f, "shap_contribution": v} for f, v in legit_factors], indent=2)}
 
 Explain in 3–4 sentences why this transaction received this score.
 """
